@@ -3,17 +3,43 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>QYBI</title>
+    <title>QYBI — Quantum Yarn Business Intelligence</title>
+    <meta name="description" content="Quantum Yarn Business Intelligence." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <header>
+      <a class="brand" href="./">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        QYBI
+      </a>
+      <button class="sound" type="button" id="sound" aria-pressed="false">Sound off</button>
+    </header>
+
     <main>
-      <p class="mark">QYBI</p>
-      <h1>Live from GitHub Pages.</h1>
-      <p class="lede">
-        This page is published by Actions on every push to <code>main</code>.
-        Edit files in <code>site/</code> and the workflow does the rest.
-      </p>
+      <figure class="stage">
+        <video id="film" poster="./poster.jpg" autoplay muted loop playsinline>
+          <source src="./video.mp4" type="video/mp4" />
+        </video>
+      </figure>
+      <h1>Quantum Yarn</h1>
+      <p class="line"><span>Business Intelligence</span></p>
     </main>
+
+    <script>
+      const video = document.getElementById("film");
+      const button = document.getElementById("sound");
+      button.addEventListener("click", () => {
+        video.muted = !video.muted;
+        if (video.paused) video.play();
+        const on = !video.muted;
+        button.setAttribute("aria-pressed", String(on));
+        button.textContent = on ? "Sound on" : "Sound off";
+      });
+    </script>
   </body>
 </html>
