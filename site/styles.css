@@ -3,7 +3,6 @@
   --purple: #4d1d83;
   --gold: #e4c200;
   --teal: #0a9b90;
-  --paper: #f4f1ea;
   color-scheme: light;
 }
 
@@ -14,13 +13,8 @@ html, body { margin: 0; min-height: 100%; }
 body {
   min-height: 100vh;
   color: var(--ink);
+  background: #fff;
   font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
-  background:
-    radial-gradient(42rem 24rem at 0% -10%, rgba(77, 29, 131, 0.16), transparent 60%),
-    radial-gradient(36rem 22rem at 110% -8%, rgba(228, 194, 0, 0.22), transparent 58%),
-    radial-gradient(32rem 22rem at 100% 115%, rgba(10, 155, 144, 0.18), transparent 55%),
-    radial-gradient(28rem 18rem at -10% 110%, rgba(16, 36, 74, 0.08), transparent 60%),
-    var(--paper);
 }
 
 header {
@@ -92,10 +86,6 @@ main {
 .stage {
   margin: 0;
   width: min(38rem, 100%);
-  padding: 3px;
-  border-radius: 32px;
-  background: conic-gradient(from 200deg, var(--purple), var(--gold), var(--teal), var(--ink), var(--purple));
-  box-shadow: 0 34px 80px -40px rgba(16, 36, 74, 0.6);
 }
 
 video {
@@ -103,11 +93,8 @@ video {
   width: 100%;
   height: auto;
   background: #fff;
-  border-radius: 29px;
 }
 
 @media (max-width: 520px) {
-  .stage, video { border-radius: 22px; }
-  video { border-radius: 19px; }
   header { padding-inline: 1rem; }
 }
