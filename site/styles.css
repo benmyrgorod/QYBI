@@ -7,34 +7,33 @@
   color-scheme: light;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html,
-body {
-  margin: 0;
-  min-height: 100%;
-}
+html, body { margin: 0; min-height: 100%; }
 
 body {
   min-height: 100vh;
   color: var(--ink);
   font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
   background:
-    radial-gradient(42rem 24rem at 0% -10%, rgba(77, 29, 131, 0.14), transparent 60%),
-    radial-gradient(36rem 22rem at 110% -8%, rgba(228, 194, 0, 0.2), transparent 58%),
-    radial-gradient(32rem 22rem at 100% 115%, rgba(10, 155, 144, 0.16), transparent 55%),
+    radial-gradient(42rem 24rem at 0% -10%, rgba(77, 29, 131, 0.16), transparent 60%),
+    radial-gradient(36rem 22rem at 110% -8%, rgba(228, 194, 0, 0.22), transparent 58%),
+    radial-gradient(32rem 22rem at 100% 115%, rgba(10, 155, 144, 0.18), transparent 55%),
     radial-gradient(28rem 18rem at -10% 110%, rgba(16, 36, 74, 0.08), transparent 60%),
     var(--paper);
 }
 
 header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.15rem 1.25rem 0;
-  max-width: 72rem;
+  padding: 1.15rem 1.35rem 0;
+  max-width: 76rem;
   margin: 0 auto;
 }
 
@@ -72,39 +71,31 @@ header {
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  padding: 0.45rem 0.15rem;
-  opacity: 0.72;
+  padding: 0.45rem 0;
+  opacity: 0.7;
 }
 
 .sound:hover,
-.sound[aria-pressed="true"] {
-  opacity: 1;
-}
+.sound[aria-pressed="true"] { opacity: 1; }
 
 main {
-  width: min(40rem, calc(100% - 2rem));
-  margin: 0 auto;
-  padding: 1.5rem 0 3.5rem;
-  text-align: center;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 4.5rem 1.1rem 2.5rem;
 }
 
 .stage {
   margin: 0;
+  width: min(38rem, 100%);
   padding: 3px;
   border-radius: 32px;
-  background: conic-gradient(
-    from 200deg,
-    var(--purple),
-    var(--gold),
-    var(--teal),
-    var(--ink),
-    var(--purple)
-  );
-  box-shadow: 0 28px 70px -36px rgba(16, 36, 74, 0.55);
+  background: conic-gradient(from 200deg, var(--purple), var(--gold), var(--teal), var(--ink), var(--purple));
+  box-shadow: 0 34px 80px -40px rgba(16, 36, 74, 0.6);
 }
 
 video {
@@ -115,50 +106,8 @@ video {
   border-radius: 29px;
 }
 
-h1 {
-  margin: 1.55rem 0 0;
-  font-weight: 500;
-  font-size: clamp(2rem, 6vw, 3.15rem);
-  letter-spacing: 0.045em;
-  line-height: 1;
-}
-
-.line {
-  margin: 0.85rem 0 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.8rem;
-  color: var(--teal);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-}
-
-.line::before,
-.line::after {
-  content: "";
-  width: 2.1rem;
-  height: 2px;
-  flex: 0 0 auto;
-}
-
-.line::before { background: var(--purple); }
-.line::after { background: var(--gold); }
-
-@media (max-width: 420px) {
-  .line {
-    letter-spacing: 0.16em;
-    font-size: 0.66rem;
-  }
-
-  .stage,
-  video {
-    border-radius: 22px;
-  }
-
-  video {
-    border-radius: 19px;
-  }
+@media (max-width: 520px) {
+  .stage, video { border-radius: 22px; }
+  video { border-radius: 19px; }
+  header { padding-inline: 1rem; }
 }
